@@ -54,9 +54,6 @@ main {
     display: none !important;
 }
 
-/* =========================================
-   АНІМАЦІЯ ПЕРЕХОДУ МІЖ СТОРІНКАМИ
-   ========================================= */
 .tab-content {
     animation: pageSlideFade 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
@@ -74,9 +71,6 @@ main {
     }
 }
 
-/* =========================================
-   ШАПКА ТА НАВІГАЦІЯ
-   ========================================= */
 .header {
     background: rgba(15, 23, 42, 0.96);
     backdrop-filter: blur(10px);
@@ -173,9 +167,6 @@ main {
     border-radius: 12px;
 }
 
-/* =========================================
-   НЕЗВИЧАЙНІ АНІМОВАНІ КНОПКИ
-   ========================================= */
 .btn-shine {
     position: relative;
     overflow: hidden;
@@ -251,9 +242,6 @@ main {
     transform: translateY(-2px);
 }
 
-/* =========================================
-   ГОЛОВНИЙ БАНЕР (HERO BANNER)
-   ========================================= */
 .hero-banner {
     position: relative;
     background: radial-gradient(circle at top right, #1e293b 0%, #0f172a 70%);
@@ -364,7 +352,6 @@ main {
     background: rgba(255, 255, 255, 0.12);
 }
 
-/* Картка дедлайну / акції */
 .hero-promo-card {
     background: rgba(30, 41, 59, 0.85);
     border: 1px solid rgba(245, 158, 11, 0.35);
@@ -449,9 +436,6 @@ main {
     color: #64748b;
 }
 
-/* =========================================
-   РУХОМИЙ РЯДОК (MARQUEE)
-   ========================================= */
 .marquee-strip {
     background: #f59e0b;
     color: #0f172a;
@@ -474,9 +458,6 @@ main {
     100% { transform: translateX(-50%); }
 }
 
-/* =========================================
-   СЕКЦІЯ ПОСЛУГ
-   ========================================= */
 .services-section {
     padding: 56px 20px 32px;
 }
@@ -634,7 +615,6 @@ main {
     transform: translateX(3px);
 }
 
-/* Нижній CTA банер */
 .bottom-cta-banner {
     background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
     color: #ffffff;
@@ -684,9 +664,6 @@ main {
     background: rgba(255, 255, 255, 0.1);
 }
 
-/* =========================================
-   ФОРМА ЗАЯВКИ ТА ПАНЕЛЬ ОБЛІКУ
-   ========================================= */
 .card {
     background: var(--surface);
     border-radius: 14px;
@@ -803,7 +780,6 @@ main {
     font-weight: 700;
 }
 
-/* Chart */
 .analytics-section h2 {
     font-size: 1.1rem;
     margin-bottom: 16px;
@@ -848,7 +824,6 @@ main {
     font-size: 0.9rem;
 }
 
-/* Controls & Table */
 .controls-section {
     display: flex;
     gap: 12px;
@@ -946,7 +921,6 @@ form input:focus, form textarea:focus, form select:focus {
     margin-top: 22px;
 }
 
-/* Modal */
 .modal {
     position: fixed;
     inset: 0;
@@ -990,7 +964,6 @@ form input:focus, form textarea:focus, form select:focus {
     margin-top: 20px;
 }
 
-/* Footer */
 .footer {
     background: #0f172a;
     color: #94a3b8;
