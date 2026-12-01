@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ТОВ «ГРАНІТ-03» — Промисловий сервіс та ремонт обладнання</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Шапка з навігацією -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo-block" onclick="switchTab('home')">
+                <div class="logo-icon">⚙</div>
+                <div>
+                    <h1>ТОВ «ГРАНІТ-03»</h1>
+                    <p>Промисловий сервіс та інжиніринг</p>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">Головна</button>
+                <button class="nav-btn" data-tab="create" onclick="switchTab('create')">Замовити послугу</button>
+                <button class="nav-btn" data-tab="dashboard" onclick="switchTab('dashboard')">Панель обліку <span class="nav-badge" id="navTotalBadge">4</span></button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ========================================== -->
+        <!-- 1. ГОЛОВНА СТОРІНКА (КОМЕРЦІЙНИЙ ЛЕНДІНГ)   -->
+        <!-- ========================================== -->
+        <div id="tab-home" class="tab-content active">
+            
+            <!-- Головний рекламний банер -->
+            <section class="hero-banner">
+                <div class="hero-glow"></div>
+                <div class="container hero-grid">
+                    <div class="hero-left">
+                        <div class="live-status-pill">
+                            <span class="pulse-dot"></span> Аварійні бригади готові до виїзду 24/7
+                        </div>
+                        <h2>Професійний ремонт та ТО кар’єрного і дробильного обладнання</h2>
+                        <p class="hero-desc">
+                            Мінімізуємо простої вашого підприємства. Виконуємо капітальний ремонт дробарок, конвеєрів, гідросистем та промислових електродвигунів з офіційною гарантією до 12 місяців.
+                        </p>
+                        <div class="hero-cta-group">
+                            <button class="btn-shine btn-amber" onclick="switchTab('create')">
+                                Викликати інженера
+                                <span class="btn-arrow">→</span>
+                            </button>
+                            <button class="btn-glass" onclick="scrollToServices()">
+                                Переглянути послуги та ціни
+                            </button>
+                        </div>
+
+                        <div class="hero-trust-metrics">
+                            <div class="metric">
+                                <strong>2 год</strong>
+                                <span>Швидкий виїзд по області</span>
+                            </div>
+                            <div class="metric-divider"></div>
+                            <div class="metric">
+                                <strong>12 міс.</strong>
+                                <span>Гарантія на всі вузли</span>
+                            </div>
+                            <div class="metric-divider"></div>
+                            <div class="metric">
+                                <strong>140+</strong>
+                                <span>Одиниць техніки на обслуговуванні</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Картка спецпропозиції з дедлайном -->
+                    <div class="hero-promo-card">
+                        <div class="promo-tag">АКЦІЯ МІСЯЦЯ</div>
+                        <h3>Безкоштовна вібродіагностика та дефектування</h3>
+                        <p>При оформленні заявки на планове технічне обслуговування до завершення таймера — виїзд інженера та тепловізійний аудит у подарунок.</p>
+                        
+                        <div class="countdown-wrapper">
+                            <span class="countdown-title">До завершення пропозиції залишилось:</span>
+                            <div class="countdown-boxes" id="countdownTimer">
+                                <div class="time-box">
+                                    <span id="cd-days">02</span>
+                                    <small>днів</small>
+                                </div>
+                                <div class="time-sep">:</div>
+                                <div class="time-box">
+                                    <span id="cd-hours">14</span>
+                                    <small>год</small>
+                                </div>
+                                <div class="time-sep">:</div>
+                                <div class="time-box">
+                                    <span id="cd-mins">45</span>
+                                    <small>хв</small>
+                                </div>
+                                <div class="time-sep">:</div>
+                                <div class="time-box">
+                                    <span id="cd-secs">30</span>
+                                    <small>сек</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="btn-shine btn-full" onclick="orderService('АКЦІЯ: Планове ТО + безкоштовна вібродіагностика')">
+                            Зафіксувати бонус за собою
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Рухомий рядок спеціалізації -->
+            <div class="marquee-strip">
+                <div class="marquee-track">
+                    <span>АВАРІЙНИЙ ВИЇЗД ЗА 2 ГОДИНИ</span>
+                    <span>•</span>
+                    <span>РЕМОНТ ДРОБАРОК СМД / КСД</span>
+                    <span>•</span>
+                    <span>ОБСЛУГОВУВАННЯ КОНВЕЄРНИХ ЛІНІЙ</span>
+                    <span>•</span>
+                    <span>ДІАГНОСТИКА ГІДРАВЛІКИ ЕКСКАВАТОРІВ</span>
+                    <span>•</span>
+                    <span>ПЕРЕМОТКА ТА РЕМОНТ ЕЛЕКТРОДВИГУНІВ</span>
+                    <span>•</span>
+                    <span>АВАРІЙНИЙ ВИЇЗД ЗА 2 ГОДИНИ</span>
+                    <span>•</span>
+                    <span>РЕМОНТ ДРОБАРОК СМД / КСД</span>
+                    <span>•</span>
+                    <span>ОБСЛУГОВУВАННЯ КОНВЕЄРНИХ ЛІНІЙ</span>
+                </div>
+            </div>
+
+            <!-- Секція послуг компанії -->
+            <section id="servicesSection" class="container services-section">
+                <div class="section-header-center">
+                    <span class="section-subtitle">НАШІ ПОСЛУГИ</span>
+                    <h2>Комплексне сервісне обслуговування</h2>
+                    <p>Оберіть потрібний напрямок робіт — ми підготуємо кошторис та графік виконання з чітким дедлайном</p>
+                </div>
+
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-top">
+                            <span class="service-icon">01</span>
+                            <span class="service-deadline">Термін: від 1 дня</span>
+                        </div>
+                        <h3>Ремонт дробильного обладнання</h3>
+                        <p>Заміна футерувальних плит, ремонт щокових та конусних дробарок, балансування роторів та заміна підшипникових вузлів.</p>
+                        <div class="service-bottom">
+                            <div class="service-price">від <strong>8 500 ₴</strong></div>
+                            <button class="btn-card-action" onclick="orderService('Ремонт дробильного обладнання')">Замовити →</button>
+                        </div>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-top">
+                            <span class="service-icon">02</span>
+                            <span class="service-deadline">Термін: 4–12 год</span>
+                        </div>
+                        <h3>Сервіс конвеєрних систем</h3>
+                        <p>Вулканізація та стикування конвеєрних стрічок, заміна роликоопор, центрування полотна та обслуговування редукторів.</p>
+                        <div class="service-bottom">
+                            <div class="service-price">від <strong>4 200 ₴</strong></div>
+                            <button class="btn-card-action" onclick="orderService('Сервіс конвеєрних систем')">Замовити →</button>
+                        </div>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-top">
+                            <span class="service-icon">03</span>
+                            <span class="service-deadline">Термін: від 1 дня</span>
+                        </div>
+                        <h3>Гідравліка спецтехніки</h3>
+                        <p>Діагностика тиску, ремонт гідроциліндрів, заміна рукавів високого тиску (РВТ) та налаштування розподільників екскаваторів.</p>
+                        <div class="service-bottom">
+                            <div class="service-price">від <strong>5 000 ₴</strong></div>
+                            <button class="btn-card-action" onclick="orderService('Гідравліка спецтехніки')">Замовити →</button>
+                        </div>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-top">
+                            <span class="service-icon">04</span>
+                            <span class="service-deadline">Термін: 1–3 дні</span>
+                        </div>
+                        <h3>Енергомеханічні роботи</h3>
+                        <p>Ремонт промислових електродвигунів, насосних станцій водовідливу, пусконалагодження шаф керування та частотників.</p>
+                        <div class="service-bottom">
+                            <div class="service-price">від <strong>3 800 ₴</strong></div>
+                            <button class="btn-card-action" onclick="orderService('Енергомеханічні роботи')">Замовити →</button>
+                        </div>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-top">
+                            <span class="service-icon">05</span>
+                            <span class="service-deadline">Термін: за графіком</span>
+                        </div>
+                        <h3>Зварювально-наплавні роботи</h3>
+                        <p>Відновлення зношених поверхонь ковшів, броні, корпусів грохотів зносостійкими електродами та порошковим дротом.</p>
+                        <div class="service-bottom">
+                            <div class="service-price">від <strong>4 900 ₴</strong></div>
+                            <button class="btn-card-action" onclick="orderService('Зварювально-наплавні роботи')">Замовити →</button>
+                        </div>
+                    </div>
+
+                    <div class="service-card featured-service">
+                        <div class="service-top">
+                            <span class="service-icon">06</span>
+                            <span class="service-deadline">Абонемент 24/7</span>
+                        </div>
+                        <h3>Комплексний аутсорсинг ТО</h3>
+                        <p>Повне абонентське обслуговування вашого підприємства за фіксованим графіком ППР із пріоритетним виїздом бригади.</p>
+                        <div class="service-bottom">
+                            <div class="service-price">від <strong>19 000 ₴/міс</strong></div>
+                            <button class="btn-card-action" onclick="orderService('Комплексний аутсорсинг ТО')">Підключити →</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Нижній рекламний CTA-банер -->
+            <section class="container">
+                <div class="bottom-cta-banner">
+                    <div class="cta-content">
+                        <h2>Зупинилося обладнання або потрібен плановий огляд?</h2>
+                        <p>Залиште заявку онлайн прямо зараз — диспетчер ТОВ «ГРАНІТ-03» зафіксує дедлайн та призначить профільного майстра протягом 15 хвилин.</p>
+                    </div>
+                    <div class="cta-actions">
+                        <button class="btn-shine btn-amber" onclick="switchTab('create')">Оформити заявку онлайн</button>
+                        <button class="btn-outline-light" onclick="switchTab('dashboard')">Відкрити журнал робіт</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 2. СТОРІНКА ПОДАЧІ ЗАЯВКИ                  -->
+        <!-- ========================================== -->
+        <div id="tab-create" class="tab-content hidden">
+            <div class="container">
+                <section class="card form-page-card">
+                    <div class="form-badge">Швидка реєстрація звернення</div>
+                    <h2>Оформлення заявки на сервіс / ТО</h2>
+                    <p class="subtitle">Вкажіть параметри обладнання та бажаний термін виконання. Заявка миттєво потрапить у систему диспетчеризації ТОВ «ГРАНІТ-03».</p>
+
+                    <div id="successAlert" class="alert-success hidden">
+                        Заявку успішно зареєстровано в базі. <a href="#" onclick="switchTab('dashboard'); return false;">Переглянути статус у панелі обліку →</a>
+                    </div>
+
+                    <form id="publicRequestForm">
+                        <div class="form-row">
+                            <div>
+                                <label>Ваше ПІБ / Контактна особа *</label>
+                                <input type="text" id="pubApplicant" required placeholder="Наприклад: Петренко Віктор Іванович">
+                            </div>
+                            <div>
+                                <label>Підрозділ або компанія-замовник *</label>
+                                <select id="pubDepartment">
+                                    <option value="Дробильно-сортувальний цех">Дробильно-сортувальний цех</option>
+                                    <option value="Кар'єрне управління">Кар'єрне управління</option>
+                                    <option value="Автотранспортний цех">Автотранспортний цех</option>
+                                    <option value="Зовнішній замовник (B2B)">Зовнішній замовник (B2B)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <label>Об'єкт / Назва обладнання або послуга *</label>
+                        <input type="text" id="pubEquipment" required placeholder="Наприклад: Дробарка щокова СМД-110">
+
+                        <label>Детальний опис проблеми або обсягу робіт *</label>
+                        <textarea id="pubDescription" rows="4" required placeholder="Опишіть ознаки несправності, бажаний дедлайн виконання або необхідні запчастини..."></textarea>
+
+                        <div class="form-row">
+                            <div>
+                                <label>Терміновість (Пріоритет)</label>
+                                <select id="pubPriority">
+                                    <option value="Низький">Низький (планове ТО)</option>
+                                    <option value="Середній" selected>Середній (стандартний дедлайн)</option>
+                                    <option value="Високий">Високий (аварійна зупинка)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label>Бажаний майстер (необов'язково)</label>
+                                <input type="text" id="pubAssignee" placeholder="Призначить диспетчер автоматично">
+                            </div>
+                        </div>
+
+                        <div class="form-actions-right">
+                            <button type="reset" class="btn btn-secondary">Очистити</button>
+                            <button type="submit" class="btn-shine btn-amber">Відправити заявку в роботу</button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 3. ПАНЕЛЬ ОБЛІКУ (АДМІН-ПАНЕЛЬ)            -->
+        <!-- ========================================== -->
+        <div id="tab-dashboard" class="tab-content hidden">
+            <div class="container">
+                <section class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-title">Усього заявок</span>
+                        <span class="stat-value" id="totalCount">0</span>
+                    </div>
+                    <div class="stat-card new">
+                        <span class="stat-title">Нові</span>
+                        <span class="stat-value" id="newCount">0</span>
+                    </div>
+                    <div class="stat-card progress">
+                        <span class="stat-title">В роботі</span>
+                        <span class="stat-value" id="progressCount">0</span>
+                    </div>
+                    <div class="stat-card done">
+                        <span class="stat-title">Виконано</span>
+                        <span class="stat-value" id="doneCount">0</span>
+                    </div>
+                </section>
+
+                <section class="card analytics-section">
+                    <h2>Аналітика виконання заявок</h2>
+                    <div class="chart-container" id="chartContainer"></div>
+                </section>
+
+                <section class="card controls-section">
+                    <input type="text" id="searchInput" placeholder="Пошук за об'єктом, описом або майстром...">
+                    <select id="statusFilter">
+                        <option value="all">Усі статуси</option>
+                        <option value="Нова">Нова</option>
+                        <option value="В роботі">В роботі</option>
+                        <option value="Виконано">Виконано</option>
+                    </select>
+                    <select id="priorityFilter">
+                        <option value="all">Усі пріоритети</option>
+                        <option value="Високий">Високий</option>
+                        <option value="Середній">Середній</option>
+                        <option value="Низький">Низький</option>
+                    </select>
+                    <button class="btn-shine btn-amber" onclick="switchTab('create')">+ Нова заявка</button>
+                </section>
+
+                <section class="card table-section">
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>№</th>
+                                    <th>Об'єкт / Обладнання</th>
+                                    <th>Опис проблеми</th>
+                                    <th>Відповідальний</th>
+                                    <th>Пріоритет</th>
+                                    <th>Статус</th>
+                                    <th>Дата</th>
+                                    <th>Дії</th>
+                                </tr>
+                            </thead>
+                            <tbody id="requestsTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-flex">
+            <div>
+                <strong>ТОВ «ГРАНІТ-03»</strong> — Сервісний центр промислового та кар'єрного обладнання
+            </div>
+            <div>
+                Диспетчерська служба: <strong>+38 (067) 555-03-03</strong> | Пн–Нд: Цілодобово
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальне вікно для редагування -->
+    <div id="requestModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Редагувати заявку</h3>
+                <button id="closeModalBtn" class="close-btn">×</button>
+            </div>
+            <form id="requestForm">
+                <input type="hidden" id="requestId">
+                
+                <label>Об'єкт / Обладнання *</label>
+                <input type="text" id="equipmentInput" required>
+
+                <label>Опис несправності *</label>
+                <textarea id="descriptionInput" rows="3" required></textarea>
+
+                <label>Відповідальний майстер *</label>
+                <input type="text" id="assigneeInput" required>
+
+                <div class="form-row">
+                    <div>
+                        <label>Пріоритет</label>
+                        <select id="priorityInput">
+                            <option value="Низький">Низький</option>
+                            <option value="Середній">Середній</option>
+                            <option value="Високий">Високий</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Статус</label>
+                        <select id="statusInput">
+                            <option value="Нова">Нова</option>
+                            <option value="В роботі">В роботі</option>
+                            <option value="Виконано">Виконано</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" id="cancelBtn" class="btn btn-secondary">Скасувати</button>
+                    <button type="submit" class="btn-shine btn-amber">Зберегти зміни</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
